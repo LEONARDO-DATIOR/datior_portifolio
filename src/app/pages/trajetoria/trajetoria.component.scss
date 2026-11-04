@@ -1,0 +1,224 @@
+:host {
+    display: block;
+}
+
+.trajectory {
+    min-height: 100vh;
+    padding: 8rem 1.5rem 6rem;
+    background: var(--fundo-preto);
+    color: var(--cor-fonte-branca);
+    font-family: var(--fonte-comum);
+}
+
+.trajectory ::selection {
+    background: var(--fundo-branco);
+    color: var(--cor-fonte-preta);
+}
+
+.trajectory__header,
+.timeline {
+    width: min(100%, 56rem);
+    margin-inline: auto;
+}
+
+.trajectory__header {
+    padding-bottom: 4rem;
+    text-align: center;
+
+    h1 {
+        margin: 0 0 1rem;
+        font-family: var(--fonte-titulo-comum);
+        font-size: clamp(2.5rem, 6vw, 3.5rem);
+        font-weight: 400;
+        letter-spacing: -0.03em;
+    }
+
+    p {
+        max-width: 40rem;
+        margin: 0 auto !important;
+        color: rgba(255, 255, 255, 0.65);
+        font-size: clamp(1rem, 2.5vw, 1.25rem);
+        font-weight: 300;
+        line-height: 1.7;
+    }
+}
+
+.timeline {
+    position: relative;
+
+    &::before {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 1px;
+        background: rgba(255, 255, 255, 0.14);
+        content: '';
+        transform: translateX(-50%);
+    }
+}
+
+.timeline__list {
+    display: grid;
+    gap: 3.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.timeline__item {
+    position: relative;
+    display: flex;
+    min-height: 8rem;
+    align-items: flex-start;
+
+    &--reverse {
+        flex-direction: row-reverse;
+    }
+}
+
+.timeline__dot {
+    position: absolute;
+    z-index: 1;
+    top: 0.35rem;
+    left: 50%;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: var(--fundo-branco);
+    box-shadow: 0 0 0.75rem rgba(255, 255, 255, 0.7);
+    transform: translateX(-50%);
+}
+
+.timeline__content {
+    width: 50%;
+    padding-inline: 3rem;
+
+    h2 {
+        margin: 0 0 0.75rem;
+        font-size: clamp(1.25rem, 3vw, 1.6rem);
+        font-weight: 500;
+        letter-spacing: 0.02em;
+    }
+
+    p {
+        margin: 0 !important;
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 1rem;
+        font-weight: 300;
+        line-height: 1.75;
+    }
+}
+
+.timeline__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.timeline__date {
+    letter-spacing: 0.08em;
+}
+
+.timeline__stage {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid rgba(133, 220, 174, 0.28);
+    border-radius: 999px;
+    background: rgba(133, 220, 174, 0.08);
+    color: #a7e4c0;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.timeline__stage--upgrade {
+    border-color: rgba(112, 177, 255, 0.32);
+    background: rgba(76, 151, 255, 0.1);
+    color: #8fc2ff;
+}
+
+.timeline__stage--ongoing {
+    border-color: rgba(192, 132, 252, 0.34);
+    background: rgba(168, 85, 247, 0.12);
+    color: #d0a5ff;
+}
+
+.timeline__stage--end {
+    border-color: rgba(255, 170, 112, 0.32);
+    background: rgba(255, 145, 77, 0.1);
+    color: #ffb27f;
+}
+
+.timeline__stage-dot {
+    width: 0.38rem;
+    height: 0.38rem;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.timeline__place {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.timeline__icon {
+    width: 0.9rem;
+    height: 0.9rem;
+    flex: 0 0 auto;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 767px) {
+    .trajectory {
+        padding: 7rem 1.25rem 4rem;
+    }
+
+    .trajectory__header {
+        padding-bottom: 3rem;
+        text-align: left;
+
+        p {
+            margin-inline: 0 !important;
+        }
+    }
+
+    .timeline::before {
+        left: 0.35rem;
+    }
+
+    .timeline__list {
+        gap: 2.75rem;
+    }
+
+    .timeline__item,
+    .timeline__item--reverse {
+        min-height: auto;
+        flex-direction: row;
+    }
+
+    .timeline__dot {
+        top: 0.35rem;
+        left: 0.35rem;
+    }
+
+    .timeline__content {
+        width: 100%;
+        padding-left: 2rem;
+        padding-right: 0;
+    }
+}

@@ -1,0 +1,73 @@
+<section class="trajectory">
+    <header class="trajectory__header">
+        <h1>Trajetória</h1>
+        <p>
+            Uma visão cronológica do meu desenvolvimento profissional e
+            acadêmico.
+        </p>
+    </header>
+
+    <section class="timeline" aria-label="Linha do tempo profissional e acadêmica">
+        <ol class="timeline__list">
+            @for (item of trajetoriaItens; track item.ano; let index = $index) {
+                <li
+                    class="timeline__item"
+                    [class.timeline__item--reverse]="index % 2 === 0"
+                >
+                    <span class="timeline__dot" aria-hidden="true"></span>
+                    <article class="timeline__content">
+                        <div class="timeline__meta">
+                            <time class="timeline__date">{{ item.ano }}</time>
+                            <span
+                                class="timeline__stage"
+                                [class.timeline__stage--upgrade]="item.etapa === 'Upgrade'"
+                                [class.timeline__stage--ongoing]="item.etapa === 'Andamento'"
+                                [class.timeline__stage--end]="item.etapa === 'Fim'"
+                            >
+                                <span class="timeline__stage-dot" aria-hidden="true"></span>
+                                {{ item.etapa }}
+                            </span>
+                        </div>
+                        <div class="timeline__place">
+                            <span>{{ item.local }}</span>
+                            @if (item.tipo === 'education') {
+                                <svg
+                                    class="timeline__icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="m22 10-10-5-10 5 10 5 10-5Z"></path>
+                                    <path d="M6 12v5c3.3 2.7 8.7 2.7 12 0v-5"></path>
+                                    <path d="M22 10v6"></path>
+                                </svg>
+                            } @else {
+                                <svg
+                                    class="timeline__icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <rect x="3" y="7" width="18" height="13" rx="2"></rect>
+                                    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                    <path d="M3 12h18"></path>
+                                    <path d="M10 12v2h4v-2"></path>
+                                </svg>
+                            }
+                        </div>
+                        <h2>{{ item.titulo }}</h2>
+                        <p>{{ item.descricao }}</p>
+                    </article>
+                </li>
+            }
+        </ol>
+    </section>
+</section>
