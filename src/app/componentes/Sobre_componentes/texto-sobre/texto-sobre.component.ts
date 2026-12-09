@@ -1,7 +1,6 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { BotaoPadraoComponent } from '../../componentesSmall/botao-padrao/botao-padrao.component';
 import { CommonModule } from '@angular/common';
-import { provideAnimations } from '@angular/platform-browser/animations';
 
 @Component({
     selector: 'app-texto-sobre',
